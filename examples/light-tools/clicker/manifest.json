@@ -13,12 +13,12 @@
   "publisher": "Lumina",
   "entry": "ui/main.js",
   "nativeApi": {
-    "min": "1.1.0",
+    "min": "1.0.0",
     "maxExclusive": "2.0.0"
   },
   "source": "local-dev",
   "requiredCapabilities": [
-    "ui.register",
-    "handoff.image"
+    "ui",
+    "workflow/1"
   ]
 }
