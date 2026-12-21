@@ -8,3 +8,4 @@ const vol=ts=>ts.reduce((s,[[ax,ay,az],[bx,by,bz],[cx,cy,cz]])=>s+(ax*(by*cz-bz*
 test('manifests use v3 capabilities',()=>{for(const m of [frame,click]){assert.equal(m.manifestVersion,3);assert.equal(m.nativeApi.min,'1.0.0');assert.deepEqual(m.requiredCapabilities,['ui','workflow/1']);}});
 test('real frame module geometry is watertight and positive',()=>{const s=asciiStl('frame',frameShell({width:120,height:90,depth:8}));assert.equal(watertight(s),true);assert.ok(vol(frameShell({width:120,height:90,depth:8}))>0);});
 test('reversed triangle is rejected',()=>{const t=boxTriangles(0,0,0,10,10,4);t[0]=[t[0][0],t[0][2],t[0][1]];assert.equal(watertight(asciiStl('bad',t)),false);});
+test('clicker base and keycap solids are watertight',()=>{const t=boxTriangles(0,0,0,30,30,4).concat(boxTriangles(6,6,4,24,24,12));assert.equal(watertight(asciiStl('clicker',t)),true);assert.ok(vol(t)>0)});
