@@ -15,3 +15,7 @@ Two frontend-only Workshop API v1 modules aligned with SDK v1.1.0:
 
 ## STL topology gate
 Before download, each module parses its ASCII STL triangles, normalizes endpoints, and requires every undirected edge to occur exactly twice. The UI shows PASS/FAIL and blocks failed exports. This is a lightweight watertight-topology check only; it does not replace slicer validation or a physical print.
+
+
+## Workshop v3 module entry
+The v3 manifests now point to `ui/main.js`; each module exports `activate(host, signal)`, `mount(slot, container, toolbar)`, and `dispose()`. Shared geometry/STL code lives in `examples/light-tools/shared/`. `node --test test/light-tools.test.js` currently documents the known geometry boundary: the legacy four-rail frame composition is rejected by the undirected-edge validator and must be replaced by a single-shell manifold before release.
