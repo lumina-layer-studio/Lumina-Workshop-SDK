@@ -1,0 +1,24 @@
+{
+  "manifestVersion": 3,
+  "id": "lumina.light.clicker",
+  "version": "0.2.0",
+  "name": {
+    "zh-CN": "全彩机械轴解压按键",
+    "en-US": "Full-color Mechanical Clicker"
+  },
+  "description": {
+    "zh-CN": "生成 MX 机械轴底座和键帽 STL。",
+    "en-US": "Generate MX clicker base and keycap STL."
+  },
+  "publisher": "Lumina",
+  "entry": "ui/main.js",
+  "nativeApi": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "source": "local-dev",
+  "requiredCapabilities": [
+    "ui",
+    "workflow/1"
+  ]
+}

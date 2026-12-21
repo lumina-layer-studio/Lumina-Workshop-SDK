@@ -1,0 +1,24 @@
+{
+  "manifestVersion": 3,
+  "id": "lumina.light.frame-maker",
+  "version": "0.2.0",
+  "name": {
+    "zh-CN": "作品装裱画框",
+    "en-US": "Artwork Frame Maker"
+  },
+  "description": {
+    "zh-CN": "生成可打印装裱画框 STL。",
+    "en-US": "Generate printable artwork frame STL."
+  },
+  "publisher": "Lumina",
+  "entry": "ui/main.js",
+  "nativeApi": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "source": "local-dev",
+  "requiredCapabilities": [
+    "ui",
+    "workflow/1"
+  ]
+}
