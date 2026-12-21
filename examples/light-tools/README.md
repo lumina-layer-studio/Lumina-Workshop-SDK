@@ -10,5 +10,5 @@ Two frontend-only Workshop API v1 modules aligned with SDK v1.1.0:
 - STL exports are deterministic and downloadable locally.
 - The frame rail/base geometry is closed at the triangle level. It has not yet been checked in a slicer or physical print.
 - Clicker MX socket and latch geometry are not yet physically validated.
-- A dependency-free wireframe preview is included. Three.js preview and real `.3mf` packaging remain planned; current output is ASCII STL.
+- A dependency-free wireframe fallback and optional Three.js CDN live preview are included; parameter changes rebuild the preview. Production packaging must vendor and lock Three.js instead of relying on the CDN. Delivery is ASCII STL; `.3mf` packaging is not implemented.
 - Run either `ui/index.html` from a static server.
