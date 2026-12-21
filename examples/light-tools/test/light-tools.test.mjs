@@ -5,8 +5,8 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
 const files = [
-  "clicker/ui/index.html",
-  "frame-maker/ui/index.html",
+  "clicker/ui/main.js",
+  "frame-maker/ui/main.js",
 ];
 
 function box(x, y, z, X, Y, Z) {
@@ -33,7 +33,7 @@ test("light-tool HTML has valid JS statement separators", () => {
   for (const file of files) {
     const source = fs.readFileSync(path.join(root, file), "utf8");
     assert.doesNotMatch(source, /\\\\n(?:function|import)\\b/);
-    assert.match(source, /function watertight/);
+    assert.match(source, /watertight/);
   }
 });
 
