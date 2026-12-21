@@ -1,1 +1,10 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {frameShell,boxTriangles} from '../examples/light-tools/shared/geometry.js';import {asciiStl,watertight} from '../examples/light-tools/shared/stl.js';function volume(ts){return Math.abs(ts.reduce((s,[[ax,ay,az],[bx,by,bz],[cx,cy,cz]])=>s+(ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx))/6,0))}test('frame closed shell and positive volume',()=>{const t=frameShell({width:120,height:90,depth:8});const s=asciiStl('frame',t);assert.equal(watertight(s),true);assert.ok(volume(t)>0)});test('clicker separated solids each closed',()=>{const t=boxTriangles(0,0,0,30,30,4).concat(boxTriangles(6,6,4,24,24,12));const s=asciiStl('clicker',t);assert.equal(watertight(s),true);assert.ok(volume(t)>0)});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import frame from '../examples/light-tools/frame-maker/manifest.json' with {type:'json'};
+import click from '../examples/light-tools/clicker/manifest.json' with {type:'json'};
+import {frameShell,boxTriangles} from '../examples/light-tools/shared/geometry.js';
+import {asciiStl,watertight} from '../examples/light-tools/shared/stl.js';
+const vol=ts=>ts.reduce((s,[[ax,ay,az],[bx,by,bz],[cx,cy,cz]])=>s+(ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx))/6,0);
+test('manifests use v3 capabilities',()=>{for(const m of [frame,click]){assert.equal(m.manifestVersion,3);assert.equal(m.nativeApi.min,'1.0.0');assert.deepEqual(m.requiredCapabilities,['ui','workflow/1']);}});
+test('real frame module geometry is watertight and positive',()=>{const s=asciiStl('frame',frameShell({width:120,height:90,depth:8}));assert.equal(watertight(s),true);assert.ok(vol(frameShell({width:120,height:90,depth:8}))>0);});
+test('reversed triangle is rejected',()=>{const t=boxTriangles(0,0,0,10,10,4);t[0]=[t[0][0],t[0][2],t[0][1]];assert.equal(watertight(asciiStl('bad',t)),false);});
